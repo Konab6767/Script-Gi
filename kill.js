@@ -14,7 +14,7 @@
 
 'use strict';
 
-var RADIUS = 15;   // metros — soh mata dentro desse raio
+var RADIUS = 105;   // metros — soh mata dentro desse raio
 var DEST_X = 1000000.0;  // destino impossivel que mata o mob
 
 var base       = Process.getModuleByName('GenshinImpact.exe').base;
