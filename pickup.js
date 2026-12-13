@@ -18,21 +18,34 @@
 //
 // Posicao: entity->vtable[0x388/8](Vec3*, entity, 0)  — Unity world space
 //
+// Baus (chests):
+//   Entidade com type (entity+0x490) == 0x1a (26) e' a categoria "Gadget" do
+//   Genshin, onde bau se encaixa (derivado de autoloot-legacy.c: kind()==2
+//   mapeia configs de bau dentro dessa categoria). Abre pela MESMA funcao
+//   nativa de pickup de item (fn(module, runtimeId, meta)) e MESMO range —
+//   nao precisa de catalogo de config IDs porque aqui so' filtramos por tipo,
+//   nao por bau especifico. Ativo por padrao (pickup.chests(false) desativa).
+//
 // RPC:
 //   pickup.on()          — ativa
 //   pickup.off()         — desativa
 //   pickup.range(metros) — define range (padrao 50m)
+//   pickup.chests(bool)  — liga/desliga pickup de bau (padrao: ligado)
 //   pickup.status()      — estado atual
 
 'use strict';
 
 var RANGE_DEFAULT = 50.0;
+var TYPE_AVATAR = 1;
+var TYPE_GADGET = 0x1a; // chests (e outros gadgets interagiveis) ficam nessa categoria
 
 var base       = Process.getModuleByName('GenshinImpact.exe').base;
 var getCurrent = new NativeFunction(base.add(0x13e54720), 'pointer', []);
 
 var _active   = true;
 var _range    = RANGE_DEFAULT;
+var _chests   = true; // abrir bau automaticamente, por padrao, no mesmo range do pickup
+var _chestsOpened = 0;
 var _items    = {};   // entity.toString() → NativePointer
 var _lastScan = 0;
 
@@ -65,8 +78,14 @@ function readPos(entity) {
 
 function entityOk(entity) {
     try {
-        // runtimeId (0x3d4) != 0 e nao e avatar (type 0x490 != 1)
-        return entity.add(0x3d4).readU32() !== 0 && entity.add(0x490).readU32() !== 1;
+        if (!entity.add(0x3d4).readU32()) return false; // runtimeId
+        var type = entity.add(0x490).readU32();
+        if (type === TYPE_AVATAR) return false;
+        if (type === TYPE_GADGET) {
+            if (!_chests) return false; // pickup de bau desligado
+            if (!entity.add(0x3ef).readU8()) return false; // gadget ainda nao pronto/interagivel
+        }
+        return true;
     } catch (e) { return false; }
 }
 
@@ -181,11 +200,13 @@ Interceptor.attach(base.add(0xa3f1790), {
                     if (!entityOk(entity)) { delete _items[key]; continue; }
                     var id = entity.add(0x3d4).readU32();
                     if (!id) { delete _items[key]; continue; }
+                    var isChest = entity.add(0x490).readU32() === TYPE_GADGET;
                     var epos = readPos(entity);
                     if (!epos) { delete _items[key]; continue; }
                     var dx = ppos.x - epos.x, dy = ppos.y - epos.y, dz = ppos.z - epos.z;
                     if (dx * dx + dy * dy + dz * dz > r2) continue;
                     _callCache.call(pickup.module, id, pickup.meta);
+                    if (isChest) _chestsOpened++;
                     delete _items[key];
                 } catch (e2) { delete _items[key]; }
             }
@@ -218,9 +239,19 @@ rpc.exports = {
         _range = Number(metros) || RANGE_DEFAULT;
         console.log('[Pickup] Range: ' + _range + 'm');
     },
+    chests: function (enabled) {
+        _chests = !!enabled;
+        console.log('[Pickup] Baus: ' + (_chests ? 'ON' : 'OFF'));
+    },
     status: function () {
-        return { active: _active, range: _range + 'm', queued: Object.keys(_items).length };
+        return {
+            active: _active,
+            range: _range + 'm',
+            queued: Object.keys(_items).length,
+            chests: _chests,
+            chestsOpened: _chestsOpened
+        };
     }
 };
 
-console.log('[Pickup] Carregado. Range: ' + _range + 'm');
+console.log('[Pickup] Carregado. Range: ' + _range + 'm. Baus: ' + (_chests ? 'ON' : 'OFF') + ' (mesmo range).');
