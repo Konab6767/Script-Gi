@@ -4,8 +4,8 @@ console.log("[*] GameSpeed.js iniciado!");
 const il2cpp_base = Process.findModuleByName("GenshinImpact.exe").base;
 console.log("[+] Base do módulo: " + il2cpp_base);
 
-const RVA_get_timeScale = 0x148726A0;//0x1a243d00;
-const RVA_set_timeScale = 0x148726B0;//0x1a243d10;
+const RVA_get_timeScale = 0x150E02A0;//0x1a243d00;
+const RVA_set_timeScale = 0x150E02B0;//0x1a243d10;
 
 const get_timeScale = new NativeFunction(il2cpp_base.add(RVA_get_timeScale), 'float', []);
 const set_timeScale = new NativeFunction(il2cpp_base.add(RVA_set_timeScale), 'void', ['float']);
