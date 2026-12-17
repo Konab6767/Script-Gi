@@ -38,11 +38,11 @@ var base = Process.getModuleByName('GenshinImpact.exe').base;
 var user = Process.getModuleByName('user32.dll');
 
 // Funcoes nativas
-var getCurrent  = new NativeFunction(base.add(0x13e54720), 'pointer', []);
-var getEntity   = new NativeFunction(base.add(0x131f9c40), 'pointer', ['uint32', 'pointer']);
-var isHost      = new NativeFunction(base.add(0x131fcc70), 'uint8',   ['pointer', 'pointer']);
-var getCamera   = new NativeFunction(base.add(0x13e7c850), 'void',    ['pointer']);
-var setPosition = new NativeFunction(base.add(0x8d9a970),  'void',    ['pointer', 'pointer', 'uint8', 'pointer']);
+var getCurrent  = new NativeFunction(base.add(0xFD2ADD0), 'pointer', []);
+var getEntity   = new NativeFunction(base.add(0xF4E4A70), 'pointer', ['uint32', 'pointer']);
+var isHost      = new NativeFunction(base.add(0xF530530), 'uint8',   ['pointer', 'pointer']);
+var getCamera   = new NativeFunction(base.add(0xFD10300), 'void',    ['pointer']);
+var setPosition = new NativeFunction(base.add(0xC947830),  'void',    ['pointer', 'pointer', 'uint8', 'pointer']);
 var setVelocity = new NativeFunction(base.add(0x12d7f40),  'void',    ['pointer', 'pointer']);
 var keyState    = new NativeFunction(user.getExportByName('GetAsyncKeyState'), 'int16', ['int']);
 

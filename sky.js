@@ -15,29 +15,29 @@ if (!genshinModule) {
 // Endereços das funções (UPDATED - baseados em 1DP.cs)
 const addresses = {
     // Fog settings
-    set_fog: genshinModule.base.add(0x1a24eb90),
-    set_fogColor: genshinModule.base.add(0x1a24eb50),
-    set_fogDensity: genshinModule.base.add(0x1a24eb70),
-    set_bottomFogColor: genshinModule.base.add(0x1a24ebd0),
-    set_topFogColor: genshinModule.base.add(0x1a24ebf0),
-    set_farFogColor: genshinModule.base.add(0x1a24ec50),
-    set_volumeFogScatteringColorFront: genshinModule.base.add(0x1a24e8e0),
-    set_volumeFogScatteringColorBack: genshinModule.base.add(0x1a24e900),
+    set_fog: genshinModule.base.add(0x150E9B30),
+    set_fogColor: genshinModule.base.add(0x150E9AF0),
+    set_fogDensity: genshinModule.base.add(0x150E9B10),
+    set_bottomFogColor: genshinModule.base.add(0x150E9B70),
+    set_topFogColor: genshinModule.base.add(0x150E9B90),
+    set_farFogColor: genshinModule.base.add(0x150E9BF0),
+    set_volumeFogScatteringColorFront: genshinModule.base.add(0x150E9880),
+    set_volumeFogScatteringColorBack: genshinModule.base.add(0x150E98A0),
     
     // Sky settings
-    set_skyfront: genshinModule.base.add(0x1a232cc0),
-    set_cloudColor: genshinModule.base.add(0x1a232ca0),
+    set_skyfront: genshinModule.base.add(0x150D0EC0),
+    set_cloudColor: genshinModule.base.add(0x150D0EA0),
     
     // Camera fog
-    set_enableFogRendering: genshinModule.base.add(0x1a2528c0),
+    set_enableFogRendering: genshinModule.base.add(0x150ED510),
     
     // Material color
-    setMaterialColor: genshinModule.base.add(0x1a273390), // UnityEngine_MaterialPropertyBlock_SetColorImpl
+    setMaterialColor: genshinModule.base.add(0x15109D30), // UnityEngine_MaterialPropertyBlock_SetColorImpl
     
     // Shader global settings
-    setGlobalColor: genshinModule.base.add(0x1a233560), // UnityEngine_Shader_SetGlobalColorImpl
-    setGlobalTexture: genshinModule.base.add(0x1a2335a0), // UnityEngine_Shader_SetGlobalTextureImpl
-    setGlobalFloat: genshinModule.base.add(0x1a233870), // UnityEngine_Shader_SetGlobalFloat
+    setGlobalColor: genshinModule.base.add(0x150D1730), // UnityEngine_Shader_SetGlobalColorImpl
+    setGlobalTexture: genshinModule.base.add(0x150D1770), // UnityEngine_Shader_SetGlobalTextureImpl
+    setGlobalFloat: genshinModule.base.add(0x150D1A40), // UnityEngine_Shader_SetGlobalFloat
 };
 
 // Variáveis de controle (controláveis via RPC)

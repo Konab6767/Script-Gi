@@ -18,7 +18,7 @@ var RADIUS = 105;   // metros — soh mata dentro desse raio
 var DEST_X = 1000000.0;  // destino impossivel que mata o mob
 
 var base       = Process.getModuleByName('GenshinImpact.exe').base;
-var getCurrent = new NativeFunction(base.add(0x13e54720), 'pointer', []);
+var getCurrent = new NativeFunction(base.add(0xFD2ADD0), 'pointer', []);
 
 var _active = true;
 var _pid    = 0;
@@ -36,7 +36,7 @@ var _kills  = 0;
 })();
 
 // ── Hook MoveSyncTask ────────────────────────────────────────────────────────
-Interceptor.attach(base.add(0x8e7b810), {
+Interceptor.attach(base.add(0xef82460), {  //(0x8e7b810), {
     onEnter: function (args) {
         try {
             var plugin = args[0];
