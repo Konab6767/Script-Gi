@@ -6,9 +6,9 @@ send("Starting Genshin God Mode...");
 var moduleBase = Process.enumerateModules()[0].base;
 var Offsets = {
     base: moduleBase,
-    GodMode: { checkTargetAttackable: 0x131e7700, getRuntimeID: 0xc3360 , setRuntimeID: 0x13f12eb0  }, // UPDATED from 1DP.cs
-    Avatar: { avatarIsHost: 0x131fcc70  }, // UPDATED from 1DP.cs
-    Physics: { getVelocity: 0x1a22c600 , setVelocity: 0x1a2aca00, prePhysicsUpdate: 0x13e482a0, postPhysicsUpdate: 0xb785f60 }, // UPDATED from 1DP.cs
+    GodMode: { checkTargetAttackable: 0xF523770, getRuntimeID: 0xF51B520 , setRuntimeID: 0x13f12eb0  }, // UPDATED from 1DP.cs
+    Avatar: { avatarIsHost: 0xF530530  }, // UPDATED from 1DP.cs
+    Physics: { getVelocity: 0x150CB4B0 , setVelocity: 0x1513C620, prePhysicsUpdate: 0xFD01BD0, postPhysicsUpdate: 0x9FB2EA0 }, // UPDATED from 1DP.cs
     getAddress: function(o) { return this.base.add(o); },
     createFunction: function(o, r, a) { return new NativeFunction(this.getAddress(o), r, a); }
 };

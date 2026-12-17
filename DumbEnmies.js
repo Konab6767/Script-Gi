@@ -1,28 +1,3 @@
-// DumbEnmies.js — Desativa IA de monstros
-//
-// Derivado de dumb-enemies-runtime.c (GenshinMenu-Local).
-// 4 gates bloqueiam o ciclo de AI de qualquer entidade do tipo 2 (monster).
-//
-//   GATE 1 — aiScheduling   (0xb04cfd0)   void(self, float, method)
-//             owner = *(self+0x28)
-//             replaceFast + NativeCallback — bloqueia o tick completo da AI.
-//
-//   GATE 2 — aiModules      (0x13999ce0)  void(self, float, method)
-//             owner = *(*(self+0x18)+0x68)
-//             replaceFast + NativeCallback — bloqueia o modulo de AI.
-//
-//   GATE 3 — targetSelection (0xb05b100)  entity*(self, int, method)
-//             owner = *(self+0x28)
-//             onLeave retval.replace(ptr(0)) — monstro nao encontra alvo.
-//
-//   GATE 4 — attackEvents   (0xe4e8290)   bool(self, event, method)
-//             event+0x24 deve ser 22 (attack), owner via getEntity(event+0x10)
-//             onLeave retval.replace(ptr(1)) — evento consumido sem dano.
-//
-// Identificacao de monstro: entity+0x490 == 2 (kind monster)
-//
-// RPC: de.on() / de.off() / de.status()
-
 'use strict';
 
 var base      = Process.getModuleByName('GenshinImpact.exe').base;

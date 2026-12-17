@@ -10,13 +10,13 @@ var moduleBase = Process.enumerateModules()[0].base;
 // Offsets de campos baseados no 6.3Dump.cs
 var Offsets = {
     base: moduleBase,
-    PostProcessLayer_Update: 0x071b3ea0, // UPDATED
+    PostProcessLayer_Update: 0x6F185C0,//0x071b3ea0, // UPDATED
     // Métodos set (para gamma e resolution scale)
-    set_gammaValue: 0x071af7e0, // UPDATED
-    set_innerResolutionScale: 0x071af830, // UPDATED
-    set_cameraBufferDirty: 0x071af810, // UPDATED
+    set_gammaValue: 0x6F148C0, // UPDATED
+    set_innerResolutionScale: 0x6F14920, // UPDATED
+    set_cameraBufferDirty: 0x6F14900, // UPDATED
     // Offsets de campos (para outline)
-    field_outlineCorrectionWidth: 0x30 // Não encontrado RVA - manter offset
+    field_outlineCorrectionWidth: 0x34 // Não encontrado RVA - manter offset
 };
 
 send("Module base: " + Offsets.base);
